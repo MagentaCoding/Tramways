@@ -26,14 +26,16 @@ public class TTSVoices {
 
     for (TTSHost host : TTSHost.LIST_ORDER) {
       try {
-        HttpResponse<String> res = http.send(
-          HttpRequest
+        HttpRequest request = HttpRequest
             .newBuilder()
             .header("Origin", TTSSecurity.EXTENSION_ORIGIN)
             .header("User-Agent", TTSSecurity.EDGE_USER_AGENT)
             .uri(host.generateListURI())
-            .build(),
-          HttpResponse.BodyHandlers.ofString()
+            .build();
+
+        HttpResponse<String> res = http.send(
+            request,
+            HttpResponse.BodyHandlers.ofString()
         );
 
         if (res.statusCode() >= 400) {

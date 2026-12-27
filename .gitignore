@@ -6,6 +6,10 @@ bin
 .classpath
 .project
 
+# vs code
+.vscode/
+.vscode
+
 # idea
 out
 *.ipr
